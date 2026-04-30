@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cropped iFrame</title>
+    <style>
+        body {
+            /* Removes default browser margins */
+            margin: 0;
+            padding: 0;
+            background-color: #e0e0e0;
+        }
+
+        .iframe-wrapper {
+            /* This is the final visible viewport */
+            width: 256px;
+            height: 512px;
+            overflow: hidden;
+            position: relative;
+            background-color: #fff;
+        }
+
+        .iframe-wrapper iframe {
+            /* Width is set to 100% of the wrapper (256px).
+               If the source page breaks layout at 256px, change this to a fixed pixel
+               value (e.g., 400px) and use 'left' to center or crop horizontally.
+            */
+            width: 100%;
+
+            /* Height must be larger than the wrapper to allow content to render
+               past the visible 512px height.
+            */
+            height: 553px;
+
+            position: absolute;
+
+            /* Crops the header by pulling the iframe upwards */
+            top: -28px;
+
+            left: 0;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="iframe-wrapper">
+    <iframe src="https://bus2.services/reports/proximas-partidas/3c189/departures?data=eyJ0eXBlIjoxLCJ0aXRsZSI6IlJvZG92aeFyaWEgZG8gUGxhbm8gUGlsb3RvIC0gUGxhdGFmb3JtYSBBIiwic2hvd05leHREYXkiOjEsInNob3dWZWhpY2xlIjowLCJiaWdnZXJTaG9ydE5hbWUiOjAsInN0b3BJZHMiOlsia3BkaDUiLCJrcGRpbiIsImtwZGlpIiwia3BkaWoiLCJrcGRpYyIsImtwZGlmIiwia3BkaTkiLCJrcGRpYSIsImtwZGliIiwia3BkaDYiLCJrcGRpZSIsImtwZGlnIiwia3BkaWgiLCJrcGRpayIsImtwZGlsIiwia3BkaW0iXSwiaG91cnNBSGVhZCI6MSwibWF4UGFnZXMiOjEwMCwidHJpcElkcyI6W119" scrolling="no"></iframe>
+</div>
+
+</body>
+</html>
